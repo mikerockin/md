@@ -1,4 +1,5 @@
 # GitLab Omnibus на РЕД ОС: пошаговый план
+qvCBQpYqD2Y88bU
 
 Dec 24, 2026 · @Mike\_Parkour
 
