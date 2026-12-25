@@ -134,6 +134,28 @@ sudo gitlab-ctl reconfigure
 sudo gitlab-ctl status registry
 ```
 
+Вариант 2: Добавить недостающий тип gitlab_shell_t (если SELinux должен остаться в Enforcing)
+
+Если отключать SELinux нельзя, можно вручную зарегистрировать недостающий контекст в политике:
+1. Создайте файл модуля gitlab_shell_fix.te:bash
+cat << 'EOF' > gitlab_shell_fix.te
+module gitlab_shell_fix 1.0;
+
+require {
+    type ssh_home_t;
+    attribute file_type;
+}
+
+type gitlab_shell_t, file_type;
+EOF
+Use code with caution.
+2. Скомпилируйте и загрузите модуль в SELinux (если команды checkmodule нет, предварительно установите пакет policycoreutils-python-utils или checkpolicy):bash
+checkmodule -M -m -o gitlab_shell_fix.mod gitlab_shell_fix.te
+semodule_package -o gitlab_shell_fix.pp -m gitlab_shell_fix.mod
+sudo semodule -i gitlab_shell_fix.pp
+Use code with caution.
+3. Запустите реконфигурацию заново:bash
+sudo gitlab-ctl reconfigure
 Проверка с машины, где есть Docker (нужны hosts и CA):
 
 ```bash
