@@ -94,6 +94,7 @@ sudo EXTERNAL_URL="https://gitlab.lab" dnf install -y gitlab-ce
 
 sudo gitlab-ctl status
 sudo cat /etc/gitlab/initial_root_password
+sudo firewall-cmd --add-service=http --add-service=https --permanent && sudo firewall-cmd --reload
 ```
 
 Войдите под `root` и сразу смените пароль. Файл с начальным паролем [удаляется при первом reconfigure после 24 часов](https://docs.gitlab.com/install/package/almalinux/).
